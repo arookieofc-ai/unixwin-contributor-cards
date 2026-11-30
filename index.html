@@ -13,6 +13,14 @@
   p{color:#94A3B8;margin:0 0 6px;line-height:1.5} a{color:#c9cfdd}
   .grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:28px}
   figure{margin:0}
+  .wall{max-width:1200px;margin:56px auto 0} .wall h2{font-size:24px;margin:0 0 8px} .wall h2 span{color:#94A3B8;font-size:15px;font-weight:400}
+  .wrow{display:grid;grid-template-columns:320px 1fr;gap:8px 24px;padding:16px 0;border-top:1px solid #1E293B}
+  .who{display:flex;gap:12px;align-items:flex-start} .who img{width:44px;height:44px;border-radius:10px}
+  .wname{color:#F8FAFC;font-weight:700;text-decoration:none} .wname:hover{text-decoration:underline}
+  .wmeta{color:#94A3B8;font-size:12.5px;margin-top:3px} .role{color:#4ADE80;border:1px solid #334155;border-radius:999px;padding:1px 8px;font-size:11px;letter-spacing:.06em}
+  .wr{line-height:1.55;margin:2px 0} .repo{font-family:"JetBrains Mono",monospace;color:#4ADE80;font-size:12.5px;border:1px solid #334155;border-radius:6px;padding:0 6px;margin-right:6px;white-space:nowrap}
+  .wdate{color:#64748B;font-size:12.5px;margin-left:6px;white-space:nowrap} .wsum{color:#94A3B8;font-size:13px;margin-top:6px} .dim{color:#64748B}
+  @media(max-width:720px){.wrow{grid-template-columns:1fr}}
   figure:target .face{outline:2px solid #22C55E;outline-offset:3px}
   .scene{perspective:1200px;container-type:inline-size}
   .tilt{transform-style:preserve-3d;will-change:transform;transition:transform .18s ease-out;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))}
@@ -65,10 +73,12 @@
 <body>
 <header>
   <h1>&gt;_ unixwin <span>/ Contributors</span></h1>
+  <p>unixwin is shaped by the people who told us what was broken and what was missing. Every card below is earned — code, feedback and ideas, recorded in the repos. Thank you.</p>
   <p>13 live bank-style contributor cards — rendered in your browser, not pictures. <b>Hover / move</b> a card to tilt it, <b>click</b> it to flip and see what each person built.</p>
-  <p>Card numbers are chronological: No. 0001 is the earliest first commit across niubash, WinuxCmd, rubash, niu-git and oh-my-niu (GitHub data, 2026-11-30). Each card has its own link, e.g. <a href="#caomengxuan666">#caomengxuan666</a>. A static PNG of each card is linked under it for saving/sharing.</p>
+  <p>Card numbers are chronological: No. 0001 is the earliest first commit across niubash, WinuxCmd, rubash, niu-git and oh-my-niu (GitHub data, 2026-11-30). Each person also has a standalone card page, e.g. <a href="c/caomengxuan666/">c/caomengxuan666</a>, and the wall below lists what each person actually brought. A static PNG of each card is linked under it for saving/sharing.</p>
 </header>
 <div class="grid" id="grid"></div>
+<section class="wall"><h2>The Wall <span>— what each person brought, newest first</span></h2><div id="wall"></div></section>
 <footer>Design system: UI/UX Pro Max “Financial Dashboard” palette — background #020617, card #0E1223, secondary #1E293B, text #F8FAFC, muted #94A3B8, border #334155, accent #22C55E; Inter + JetBrains Mono. Card mechanics follow jessepollak/card and shadcn Credit Card. Titles are drafts.</footer>
 <script>
 const DATA = [
@@ -104,7 +114,24 @@ const DATA = [
   "since": "2026-01-23",
   "sinceMY": "01 / 26",
   "sinceRepo": "WinuxCmd",
-  "png": "cards/01-caomengxuan666.png"
+  "png": "cards/01-caomengxuan666.png",
+  "recent": [
+   {
+    "repo": "rubash",
+    "subject": "fix(executor): gate MZ direct-exec classification on Windows (#4271) (#4294)",
+    "date": "2026-11-30"
+   },
+   {
+    "repo": "rubash",
+    "subject": "fix(parser): reject stray ')' inside if command clauses (#4285) (#4293)",
+    "date": "2026-11-30"
+   },
+   {
+    "repo": "niubash",
+    "subject": "fix(winuxcmd): judge niugit credential seed on the effective PATH; probe ucrt64 for host GCM (#1112)",
+    "date": "2026-11-30"
+   }
+  ]
  },
  {
   "role": "COLLABORATOR",
@@ -134,7 +161,24 @@ const DATA = [
   "since": "2026-02-16",
   "sinceMY": "02 / 26",
   "sinceRepo": "WinuxCmd",
-  "png": "cards/02-arookieofc.png"
+  "png": "cards/02-arookieofc.png",
+  "recent": [
+   {
+    "repo": "rubash",
+    "subject": "fix(windows): foreground Ctrl+Z stop surface — inject_console_ctrl_z + Windows Stopped arms (Refs #3467) (#374",
+    "date": "2026-11-17"
+   },
+   {
+    "repo": "rubash",
+    "subject": "fix(lexer): converge skip-path case-pattern bookkeeping with the gate (Refs #3307) (#3756)",
+    "date": "2026-11-17"
+   },
+   {
+    "repo": "rubash",
+    "subject": "fix(heredoc): expand heredoc bodies on wordless null commands (Refs #2761) (#3715)",
+    "date": "2026-11-17"
+   }
+  ]
  },
  {
   "role": "COLLABORATOR",
@@ -160,7 +204,24 @@ const DATA = [
   "since": "2026-06-03",
   "sinceMY": "06 / 26",
   "sinceRepo": "WinuxCmd",
-  "png": "cards/03-Uarz.png"
+  "png": "cards/03-Uarz.png",
+  "recent": [
+   {
+    "repo": "rubash",
+    "subject": "fix(executor): carry logical_cwd in the respawn transport set (Fixes #3347)",
+    "date": "2026-11-19"
+   },
+   {
+    "repo": "rubash",
+    "subject": "fix(jobs): foreground-acquire attempt in controlling_terminal_available (Fixes #3321)",
+    "date": "2026-11-19"
+   },
+   {
+    "repo": "rubash",
+    "subject": "fix(builtins): poison the logical cwd cache when physical pwd resolution fails (#3375)",
+    "date": "2026-11-15"
+   }
+  ]
  },
  {
   "role": "CONTRIBUTOR",
@@ -178,7 +239,24 @@ const DATA = [
   "since": "2026-09-14",
   "sinceMY": "09 / 26",
   "sinceRepo": "rubash",
-  "png": "cards/04-SuperYogurt.png"
+  "png": "cards/04-SuperYogurt.png",
+  "recent": [
+   {
+    "repo": "rubash",
+    "subject": "test(tilde): unique fixture roots under thread-parallel cargo test",
+    "date": "2026-09-14"
+   },
+   {
+    "repo": "rubash",
+    "subject": "fix(pipeline): fall back to real commands when inline filters see unmodeled flags",
+    "date": "2026-09-14"
+   },
+   {
+    "repo": "rubash",
+    "subject": "fix(expansion): preserve quote literals through cmdsub and assignment-word re-expansion",
+    "date": "2026-09-14"
+   }
+  ]
  },
  {
   "role": "CONTRIBUTOR",
@@ -196,7 +274,19 @@ const DATA = [
   "since": "2026-09-15",
   "sinceMY": "09 / 26",
   "sinceRepo": "WinuxCmd",
-  "png": "cards/05-zzmyth-sys.png"
+  "png": "cards/05-zzmyth-sys.png",
+  "recent": [
+   {
+    "repo": "WinuxCmd",
+    "subject": "[Core] Read stdin in binary mode on Windows",
+    "date": "2026-09-15"
+   },
+   {
+    "repo": "WinuxCmd",
+    "subject": "[Command] Fix CJK mojibake in ls and man messages",
+    "date": "2026-09-15"
+   }
+  ]
  },
  {
   "role": "CONTRIBUTOR",
@@ -222,7 +312,24 @@ const DATA = [
   "since": "2026-09-24",
   "sinceMY": "09 / 26",
   "sinceRepo": "WinuxCmd",
-  "png": "cards/06-daiaji.png"
+  "png": "cards/06-daiaji.png",
+  "recent": [
+   {
+    "repo": "rubash",
+    "subject": "fix(fd): take raw-fd ownership in unix pipe eof test (io_safety abort)",
+    "date": "2026-09-25"
+   },
+   {
+    "repo": "rubash",
+    "subject": "fix(utf8): stop widening payload bytes in [[ =~ ]] RHS and compound xtrace",
+    "date": "2026-09-24"
+   },
+   {
+    "repo": "rubash",
+    "subject": "Merge remote-tracking branch 'origin/master' into fix/cmdsub-capture-compound-redirect",
+    "date": "2026-09-24"
+   }
+  ]
  },
  {
   "role": "CONTRIBUTOR",
@@ -240,7 +347,19 @@ const DATA = [
   "since": "2026-10-05",
   "sinceMY": "10 / 26",
   "sinceRepo": "rubash",
-  "png": "cards/07-iwantobelieve.png"
+  "png": "cards/07-iwantobelieve.png",
+  "recent": [
+   {
+    "repo": "rubash",
+    "subject": "chore(ci): withdraw workflow changes from quoting fix",
+    "date": "2026-10-06"
+   },
+   {
+    "repo": "rubash",
+    "subject": "fix(windows): preserve backslashes before quotes in forced-quoted argv",
+    "date": "2026-10-05"
+   }
+  ]
  },
  {
   "role": "CONTRIBUTOR",
@@ -258,7 +377,14 @@ const DATA = [
   "since": "2026-10-09",
   "sinceMY": "10 / 26",
   "sinceRepo": "rubash",
-  "png": "cards/08-bbvdf.png"
+  "png": "cards/08-bbvdf.png",
+  "recent": [
+   {
+    "repo": "rubash",
+    "subject": "fix(cat): open the redirect target once in the streaming cat paths (#447)",
+    "date": "2026-10-09"
+   }
+  ]
  },
  {
   "role": "CONTRIBUTOR",
@@ -276,7 +402,14 @@ const DATA = [
   "since": "2026-10-20",
   "sinceMY": "10 / 26",
   "sinceRepo": "niubash",
-  "png": "cards/09-Yuren0312.png"
+  "png": "cards/09-Yuren0312.png",
+  "recent": [
+   {
+    "repo": "niubash",
+    "subject": "chore(clippy): clear needless_borrow in niubash-runtime (#450 batch 1) (#469)",
+    "date": "2026-10-20"
+   }
+  ]
  },
  {
   "role": "CONTRIBUTOR",
@@ -302,7 +435,24 @@ const DATA = [
   "since": "2026-10-23",
   "sinceMY": "10 / 26",
   "sinceRepo": "WinuxCmd",
-  "png": "cards/10-Catapult291.png"
+  "png": "cards/10-Catapult291.png",
+  "recent": [
+   {
+    "repo": "rubash",
+    "subject": "fix(executor): keep pipelines concurrent with fd-2 redirects (Refs #3516) (#3509)",
+    "date": "2026-11-17"
+   },
+   {
+    "repo": "rubash",
+    "subject": "fix(executor): restore DATA_SQUOTE carrier on pipeline child-argv boundaries (#3511)",
+    "date": "2026-11-14"
+   },
+   {
+    "repo": "niubash",
+    "subject": "Merge pull request #544 ",
+    "date": "2026-10-24"
+   }
+  ]
  },
  {
   "role": "CONTRIBUTOR",
@@ -320,7 +470,14 @@ const DATA = [
   "since": "2026-11-16",
   "sinceMY": "11 / 26",
   "sinceRepo": "WinuxCmd",
-  "png": "cards/11-Haoming9527.png"
+  "png": "cards/11-Haoming9527.png",
+  "recent": [
+   {
+    "repo": "WinuxCmd",
+    "subject": "[Command] Reuse directory metadata in recursive grep (#1763)",
+    "date": "2026-11-16"
+   }
+  ]
  },
  {
   "role": "CONTRIBUTOR",
@@ -342,7 +499,19 @@ const DATA = [
   "since": "2026-11-23",
   "sinceMY": "11 / 26",
   "sinceRepo": "rubash",
-  "png": "cards/12-jhermelink.png"
+  "png": "cards/12-jhermelink.png",
+  "recent": [
+   {
+    "repo": "niubash",
+    "subject": "fix(completion): list subfolder path candidates by basename in the menu",
+    "date": "2026-11-24"
+   },
+   {
+    "repo": "rubash",
+    "subject": "Strip the blank guard from in-process pipeline stage operands",
+    "date": "2026-11-24"
+   }
+  ]
  },
  {
   "role": "CONTRIBUTOR",
@@ -360,7 +529,14 @@ const DATA = [
   "since": "2026-11-30",
   "sinceMY": "11 / 26",
   "sinceRepo": "niubash",
-  "png": "cards/13-dingyi580.png"
+  "png": "cards/13-dingyi580.png",
+  "recent": [
+   {
+    "repo": "niubash",
+    "subject": "fix(history): honor backslash escapes inside HISTIGNORE bracket classes (#1120)",
+    "date": "2026-11-30"
+   }
+  ]
  }
 ];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -401,7 +577,7 @@ for (const c of DATA) {
       <div class="backfoot"><span>First commit ${c.since} · ${c.sinceRepo}</span><span>No. ${no}</span></div>
     </div>
   </div></div></div>
-  <figcaption><b>No. ${no} ${c.login}</b><span class="btns"><button type="button">Flip card</button><a class="pnglink" href="${c.png}">PNG ↓</a></span></figcaption>`;
+  <figcaption><b>No. ${no} ${c.login}</b><span class="btns"><button type="button">Flip card</button><a class="pnglink" href="c/${c.login}/">Page →</a><a class="pnglink" href="${c.png}">PNG ↓</a></span></figcaption>`;
   const inner = fig.querySelector('.inner'), tilt = fig.querySelector('.tilt'), scene = fig.querySelector('.scene');
   const flip = () => inner.classList.toggle('flipped');
   fig.querySelectorAll('.face').forEach(f => { f.addEventListener('click', flip); f.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); flip(); } }); });
@@ -416,6 +592,16 @@ for (const c of DATA) {
   scene.addEventListener('mousemove', onMove);
   scene.addEventListener('pointerleave', () => { scene.style.setProperty('--ry','0deg'); scene.style.setProperty('--rx','0deg'); });
   grid.appendChild(fig);
+}
+const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const wall = document.getElementById('wall');
+if (wall) for (const c of DATA) {
+  const row = document.createElement('div'); row.className = 'wrow'; row.id = 'wall-' + c.login;
+  const rec = (c.recent && c.recent.length)
+    ? c.recent.map(r => `<div class="wr"><span class="repo">${esc(r.repo)}</span>${esc(r.subject)}<span class="wdate">${r.date}</span></div>`).join('')
+    : '<div class="wr dim">No recent commits found — totals are on the card back.</div>';
+  row.innerHTML = `<div class="who"><img src="${c.avatar}" alt=""><div><a class="wname" href="https://github.com/${c.login}">${c.login}</a><div class="wmeta"><span class="role">${c.role}</span> ${esc(c.title)}</div></div></div><div>${rec}<div class="wsum">${c.contributions.toLocaleString()} contributions · ${c.repos.length} repos · first commit ${c.since} in ${esc(c.sinceRepo)}</div></div>`;
+  wall.appendChild(row);
 }
 if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
 </script>

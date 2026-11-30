@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bbvdf · unixwin Card No. 0008</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{background:#020617;background-image:radial-gradient(1100px 520px at 50% -8%,#0F172A 0%,#020617 62%);color:#F8FAFC;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;padding:48px 24px 64px}
+  header,footer{max-width:1200px;margin:0 auto}
+  header{margin-bottom:32px} h1{font-size:32px;margin:0 0 8px} h1 span{color:#94A3B8}
+  p{color:#94A3B8;margin:0 0 6px;line-height:1.5} a{color:#c9cfdd}
+  .grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:28px}
+  figure{margin:0}
+  .wall{max-width:1200px;margin:56px auto 0} .wall h2{font-size:24px;margin:0 0 8px} .wall h2 span{color:#94A3B8;font-size:15px;font-weight:400}
+  .wrow{display:grid;grid-template-columns:320px 1fr;gap:8px 24px;padding:16px 0;border-top:1px solid #1E293B}
+  .who{display:flex;gap:12px;align-items:flex-start} .who img{width:44px;height:44px;border-radius:10px}
+  .wname{color:#F8FAFC;font-weight:700;text-decoration:none} .wname:hover{text-decoration:underline}
+  .wmeta{color:#94A3B8;font-size:12.5px;margin-top:3px} .role{color:#4ADE80;border:1px solid #334155;border-radius:999px;padding:1px 8px;font-size:11px;letter-spacing:.06em}
+  .wr{line-height:1.55;margin:2px 0} .repo{font-family:"JetBrains Mono",monospace;color:#4ADE80;font-size:12.5px;border:1px solid #334155;border-radius:6px;padding:0 6px;margin-right:6px;white-space:nowrap}
+  .wdate{color:#64748B;font-size:12.5px;margin-left:6px;white-space:nowrap} .wsum{color:#94A3B8;font-size:13px;margin-top:6px} .dim{color:#64748B}
+  @media(max-width:720px){.wrow{grid-template-columns:1fr}}
+  figure:target .face{outline:2px solid #22C55E;outline-offset:3px}
+  .scene{perspective:1200px;container-type:inline-size}
+  .tilt{transform-style:preserve-3d;will-change:transform;transition:transform .18s ease-out;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))}
+  .inner{position:relative;aspect-ratio:1.586;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.3,1)}
+  .inner.flipped{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;border-radius:5cqw;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    background:radial-gradient(130% 95% at 16% -10%, #1E293B 0%, #111A2E 48%, #0E1223 100%);
+    border:1px solid #334155;color:#fff;padding:5.5cqw;cursor:pointer;
+    font-family:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+  .face.back{transform:rotateY(180deg);cursor:pointer}
+  .glare{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+    background:radial-gradient(45% 45% at var(--mx,50%) var(--my,50%), rgba(255,255,255,.22), transparent 70%)}
+  .scene:hover .glare{opacity:1}
+  .brand{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:5.8cqw;letter-spacing:.01em}
+  .net{position:absolute;top:5.5cqw;right:5.5cqw;display:flex}
+  .net i{width:9cqw;height:9cqw;border-radius:50%;display:block}
+  .net i.a{background:rgba(203,211,226,.9)} .net i.b{background:rgba(34,197,94,.8);margin-left:-3.4cqw;mix-blend-mode:screen}
+  .contrib{position:absolute;top:15.8cqw;right:5.5cqw;font-size:3cqw;letter-spacing:.42em;color:#4ADE80;font-family:Inter,system-ui,sans-serif}
+  .avatar{position:absolute;top:21.5cqw;right:5.5cqw;width:14.5cqw;height:14.5cqw;border-radius:3.4cqw;border:2px solid rgba(148,163,184,.9);object-fit:cover}
+  .chiprow{position:absolute;top:14.5cqw;left:5.5cqw;display:flex;align-items:center;gap:5cqw}
+  .chip{width:14.5cqw;height:11cqw;border-radius:1.8cqw;background:
+    linear-gradient(90deg,transparent 31%,rgba(70,80,95,.7) 31%,rgba(70,80,95,.7) 33%,transparent 33%,transparent 65%,rgba(70,80,95,.7) 65%,rgba(70,80,95,.7) 67%,transparent 67%),
+    linear-gradient(0deg,transparent 46%,rgba(70,80,95,.7) 46%,rgba(70,80,95,.7) 54%,transparent 54%),
+    linear-gradient(150deg,#E5E7EB,#9CA3AF 55%,#6B7280);
+    border:1px solid rgba(90,100,115,.9)}
+  .wave{color:rgba(220,226,240,.85)}
+  .lab{font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:2.2cqw;line-height:1.25;letter-spacing:.08em;color:#94A3B8;text-transform:uppercase}
+  .numwrap{position:absolute;top:27cqw;left:5.5cqw;right:5.5cqw}
+  .number{font-size:7.4cqw;line-height:1.05;font-weight:700;letter-spacing:.3em;text-shadow:0 2px 0 rgba(0,0,0,.45),0 -1px 0 rgba(255,255,255,.18);margin-top:1cqw}
+  .title{font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:3.2cqw;line-height:1.25;letter-spacing:.06em;color:#4ADE80;margin-top:1.2cqw}
+  .fields{position:absolute;left:5.5cqw;right:5.5cqw;bottom:4cqw;display:flex;flex-direction:column;gap:1.2cqw}.fields .row2{display:flex;gap:4cqw}
+  .fields .f{min-width:0}
+  .fields .v{font-size:3.5cqw;line-height:1.15;font-weight:700;white-space:nowrap;margin-top:.6cqw}
+  .fields .grow{flex:1}.fields .v.name{font-family:system-ui,sans-serif;font-size:3.1cqw;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis}
+  .stripe{position:absolute;left:0;right:0;top:6cqw;height:10cqw;background:#05070d}
+  .backtitle{margin-top:16.5cqw}
+  .rows{margin-top:2.2cqw;display:flex;flex-direction:column;gap:.8cqw}
+  .row{display:flex;justify-content:space-between;font-size:3cqw;line-height:1.15;border-bottom:1px dashed rgba(255,255,255,.18);padding-bottom:.5cqw}
+  .row b{font-family:system-ui,sans-serif}
+  .backfoot{position:absolute;left:5.5cqw;right:5.5cqw;bottom:4.5cqw;display:flex;justify-content:space-between;font-size:2.7cqw;line-height:1.2;color:#a8b4cc}.backfoot span{white-space:nowrap}
+  figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:#94A3B8;font-size:14px}
+  figcaption b{color:#fff}
+  .btns{display:flex;gap:10px}
+  button,.pnglink{font:inherit;font-size:13px;color:#F8FAFC;background:#0F172A;border:1px solid #334155;border-radius:8px;padding:5px 12px;cursor:pointer;text-decoration:none}
+  button:hover,.pnglink:hover{border-color:#22C55E}
+  footer{margin-top:40px;color:#666;font-size:13px;line-height:1.6}
+  @media (prefers-reduced-motion: reduce){.inner{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>&gt;_ unixwin <span>/ Contributors</span></h1>
+  <p>unixwin is shaped by the people who told us what was broken and what was missing. Every card below is earned — code, feedback and ideas, recorded in the repos. Thank you.</p>
+  <p>13 live bank-style contributor cards — rendered in your browser, not pictures. <b>Hover / move</b> a card to tilt it, <b>click</b> it to flip and see what each person built.</p>
+  <p>Card numbers are chronological: No. 0001 is the earliest first commit across niubash, WinuxCmd, rubash, niu-git and oh-my-niu (GitHub data, 2026-11-30). Each person also has a standalone card page, e.g. <a href="c/caomengxuan666/">c/caomengxuan666</a>, and the wall below lists what each person actually brought. A static PNG of each card is linked under it for saving/sharing.</p>
+</header>
+<p><a href="../../">&larr; All contributors</a></p><div class="grid" id="grid" style="max-width:600px;margin:0"></div>
+<section class="wall"><h2>The Wall <span>— what each person brought, newest first</span></h2><div id="wall"></div></section>
+<footer>Design system: UI/UX Pro Max “Financial Dashboard” palette — background #020617, card #0E1223, secondary #1E293B, text #F8FAFC, muted #94A3B8, border #334155, accent #22C55E; Inter + JetBrains Mono. Card mechanics follow jessepollak/card and shadcn Credit Card. Titles are drafts.</footer>
+<script>
+const DATA = [{"role": "CONTRIBUTOR", "no": 8, "login": "bbvdf", "title": "RUBASH CONTRIBUTOR", "avatar": "https://avatars.githubusercontent.com/u/5507755?v=4&s=240", "contributions": 1, "repos": [["rubash", 1]], "since": "2026-10-09", "sinceMY": "10 / 26", "sinceRepo": "rubash", "png": "../../cards/08-bbvdf.png", "recent": [{"repo": "rubash", "subject": "fix(cat): open the redirect target once in the streaming cat paths (#447)", "date": "2026-10-09"}]}];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const grid = document.getElementById('grid');
+for (const c of DATA) {
+  const no = String(c.no).padStart(4,'0');
+  const rows = c.repos.map(([r,n]) => `<div class="row"><b>${r}</b><span>${n.toLocaleString()} contributions</span></div>`).join('');
+  const fig = document.createElement('figure');
+  fig.id = c.login;
+  fig.innerHTML = `
+  <div class="scene"><div class="tilt"><div class="inner">
+    <div class="face front" role="button" aria-label="Flip card for ${c.login}" tabindex="0">
+      <div class="glare"></div>
+      <div class="brand">&gt;_ unixwin</div>
+      <div class="net"><i class="a"></i><i class="b"></i></div>
+      <div class="contrib">${c.role}</div>
+      <img class="avatar" src="${c.avatar}" alt="">
+      <div class="chiprow"><div class="chip"></div>
+        <svg class="wave" width="34" height="26" viewBox="0 0 34 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6a10 10 0 0 1 0 14"/><path d="M13 3.5a15 15 0 0 1 0 19"/><path d="M20 1a20 20 0 0 1 0 24"/></svg>
+      </div>
+      <div class="numwrap"><div class="lab">Card No.</div>
+      <div class="number">${no.split('').join(' ')}</div>
+      <div class="title">${c.title}</div></div>
+      <div class="fields">
+        <div class="f"><div class="lab">Card Holder</div><div class="v name">${c.login}</div></div>
+        <div class="row2">
+        <div class="f"><div class="lab">Member Since</div><div class="v">${c.sinceMY}</div></div>
+        <div class="f"><div class="lab">Contributions</div><div class="v">${c.contributions.toLocaleString()}</div></div>
+        <div class="f"><div class="lab">Repos</div><div class="v">${c.repos.length}</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="face back" role="button" aria-label="Flip card back" tabindex="0">
+      <div class="glare"></div>
+      <div class="stripe"></div>
+      <div class="lab backtitle">What I did for unixwin</div>
+      <div class="rows">${rows}</div>
+      <div class="backfoot"><span>First commit ${c.since} · ${c.sinceRepo}</span><span>No. ${no}</span></div>
+    </div>
+  </div></div></div>
+  <figcaption><b>No. ${no} ${c.login}</b><span class="btns"><button type="button">Flip card</button><a class="pnglink" href="./">Page →</a><a class="pnglink" href="${c.png}">PNG ↓</a></span></figcaption>`;
+  const inner = fig.querySelector('.inner'), tilt = fig.querySelector('.tilt'), scene = fig.querySelector('.scene');
+  const flip = () => inner.classList.toggle('flipped');
+  fig.querySelectorAll('.face').forEach(f => { f.addEventListener('click', flip); f.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); flip(); } }); });
+  fig.querySelector('button').addEventListener('click', flip);
+  const onMove = e => {
+    const r = scene.getBoundingClientRect(), x = (e.clientX-r.left)/r.width, y = (e.clientY-r.top)/r.height;
+    scene.style.setProperty('--ry', ((x-.5)*18).toFixed(2)+'deg');
+    scene.style.setProperty('--rx', ((.5-y)*13).toFixed(2)+'deg');
+    fig.querySelectorAll('.glare').forEach(g => { g.style.setProperty('--mx', (x*100)+'%'); g.style.setProperty('--my', (y*100)+'%'); });
+  };
+  scene.addEventListener('pointermove', onMove);
+  scene.addEventListener('mousemove', onMove);
+  scene.addEventListener('pointerleave', () => { scene.style.setProperty('--ry','0deg'); scene.style.setProperty('--rx','0deg'); });
+  grid.appendChild(fig);
+}
+const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const wall = document.getElementById('wall');
+if (wall) for (const c of DATA) {
+  const row = document.createElement('div'); row.className = 'wrow'; row.id = 'wall-' + c.login;
+  const rec = (c.recent && c.recent.length)
+    ? c.recent.map(r => `<div class="wr"><span class="repo">${esc(r.repo)}</span>${esc(r.subject)}<span class="wdate">${r.date}</span></div>`).join('')
+    : '<div class="wr dim">No recent commits found — totals are on the card back.</div>';
+  row.innerHTML = `<div class="who"><img src="${c.avatar}" alt=""><div><a class="wname" href="https://github.com/${c.login}">${c.login}</a><div class="wmeta"><span class="role">${c.role}</span> ${esc(c.title)}</div></div></div><div>${rec}<div class="wsum">${c.contributions.toLocaleString()} contributions · ${c.repos.length} repos · first commit ${c.since} in ${esc(c.sinceRepo)}</div></div>`;
+  wall.appendChild(row);
+}
+if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+</script>
+</body>
+</html>
