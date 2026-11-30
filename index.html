@@ -38,27 +38,27 @@
     linear-gradient(150deg,#f6dc9e,#d9ab4e 55%,#b9822c);
     border:1px solid rgba(120,80,20,.8)}
   .wave{color:rgba(220,226,240,.85)}
-  .lab{font-family:system-ui,sans-serif;font-size:2.4cqw;line-height:1.25;letter-spacing:.14em;color:#a8b4cc;text-transform:uppercase}
+  .lab{font-family:system-ui,sans-serif;font-size:2.2cqw;line-height:1.25;letter-spacing:.08em;color:#a8b4cc;text-transform:uppercase}
   .numwrap{position:absolute;top:29cqw;left:5.5cqw;right:5.5cqw}
   .number{font-size:7.8cqw;line-height:1.05;font-weight:700;letter-spacing:.3em;text-shadow:0 2px 0 rgba(0,0,0,.45),0 -1px 0 rgba(255,255,255,.18);margin-top:1cqw}
   .title{font-family:system-ui,sans-serif;font-size:3.4cqw;line-height:1.25;letter-spacing:.06em;color:#e2c58a;margin-top:1.4cqw}
   .fields{position:absolute;left:5.5cqw;right:5.5cqw;bottom:5cqw;display:flex;gap:4cqw}
   .fields .f{min-width:0}
-  .fields .v{font-size:3.6cqw;line-height:1.15;font-weight:700;white-space:nowrap;margin-top:.6cqw}
-  .fields .grow{flex:1}.fields .v.name{font-family:system-ui,sans-serif;font-size:3.3cqw;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis}
+  .fields .v{font-size:3.5cqw;line-height:1.15;font-weight:700;white-space:nowrap;margin-top:.6cqw}
+  .fields .grow{flex:1}.fields .v.name{font-family:system-ui,sans-serif;font-size:3.1cqw;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis}
   .stripe{position:absolute;left:0;right:0;top:6cqw;height:10cqw;background:#05070d}
   .backtitle{margin-top:16.5cqw}
   .rows{margin-top:2.2cqw;display:flex;flex-direction:column;gap:.8cqw}
   .row{display:flex;justify-content:space-between;font-size:3cqw;line-height:1.15;border-bottom:1px dashed rgba(255,255,255,.18);padding-bottom:.5cqw}
   .row b{font-family:system-ui,sans-serif}
-  .backfoot{position:absolute;left:5.5cqw;right:5.5cqw;bottom:4.5cqw;display:flex;justify-content:space-between;font-size:2.8cqw;line-height:1.2;color:#a8b4cc}.backfoot span{white-space:nowrap}
+  .backfoot{position:absolute;left:5.5cqw;right:5.5cqw;bottom:4.5cqw;display:flex;justify-content:space-between;font-size:2.7cqw;line-height:1.2;color:#a8b4cc}.backfoot span{white-space:nowrap}
   figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:#9a9aa2;font-size:14px}
   figcaption b{color:#fff}
   .btns{display:flex;gap:10px}
   button,.pnglink{font:inherit;font-size:13px;color:#e8e8ea;background:#23264a;border:1px solid #3a3e63;border-radius:8px;padding:5px 12px;cursor:pointer;text-decoration:none}
   button:hover,.pnglink:hover{border-color:#d8b26a}
   footer{margin-top:40px;color:#666;font-size:13px;line-height:1.6}
-  @media (prefers-reduced-motion: reduce){.inner{transition:none}.tilt{transform:none!important}}
+  @media (prefers-reduced-motion: reduce){.inner{transition:none}}
 </style>
 </head>
 <body>
@@ -382,7 +382,7 @@ for (const c of DATA) {
       <div class="stripe"></div>
       <div class="lab backtitle">What I did for unixwin</div>
       <div class="rows">${rows}</div>
-      <div class="backfoot"><span>First commit ${c.since} · ${c.sinceRepo}</span><span>&gt;_ unixwin · No. ${no}</span></div>
+      <div class="backfoot"><span>First commit ${c.since} · ${c.sinceRepo}</span><span>No. ${no}</span></div>
     </div>
   </div></div></div>
   <figcaption><b>No. ${no} ${c.login}</b><span class="btns"><button type="button">Flip card</button><a class="pnglink" href="${c.png}">PNG ↓</a></span></figcaption>`;
