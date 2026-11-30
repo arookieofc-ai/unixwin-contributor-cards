@@ -3,44 +3,391 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>unixwin Contributors</title>
+<title>unixwin Contributors — Live Cards</title>
 <style>
+  *{box-sizing:border-box}
   body{background:linear-gradient(160deg,#141830,#100f24);color:#e8e8ea;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;padding:48px 24px 64px}
-  header{max-width:1200px;margin:0 auto 32px}
-  h1{font-size:32px;margin:0 0 8px}
-  h1 span{color:#888}
-  p{color:#9a9aa2;margin:0 0 6px;line-height:1.5}
-  .grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:24px}
-  figure{margin:0;background:#1b1e36;border:1px solid #3a3e63;border-radius:16px;padding:16px}
-  figure:target{border-color:#ffc454}
-  img{width:100%;display:block;border-radius:8px}
-  figcaption{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;color:#9a9aa2;font-size:14px}
-  figcaption b{color:#fff;font-size:15px}
-  a{color:#9a9aa2}
-  footer{max-width:1200px;margin:40px auto 0;color:#666;font-size:13px;line-height:1.6}
+  header,footer{max-width:1200px;margin:0 auto}
+  header{margin-bottom:32px} h1{font-size:32px;margin:0 0 8px} h1 span{color:#8b93a7}
+  p{color:#9a9aa2;margin:0 0 6px;line-height:1.5} a{color:#c9cfdd}
+  .grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:28px}
+  figure{margin:0}
+  figure:target .face{outline:2px solid #d8b26a;outline-offset:3px}
+  .scene{perspective:1200px;container-type:inline-size}
+  .tilt{transform-style:preserve-3d;will-change:transform}
+  .inner{position:relative;aspect-ratio:1.586;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.3,1)}
+  .inner.flipped{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;border-radius:5cqw;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    background:radial-gradient(130% 95% at 16% -10%, #2c4d8c 0%, #182f5e 48%, #112145 100%);
+    border:1px solid rgba(216,178,106,.55);color:#fff;padding:6cqw;cursor:pointer;
+    font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+  .face.back{transform:rotateY(180deg);cursor:pointer}
+  .glare{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+    background:radial-gradient(45% 45% at var(--mx,50%) var(--my,50%), rgba(255,255,255,.22), transparent 70%)}
+  .scene:hover .glare{opacity:1}
+  .brand{font-family:system-ui,sans-serif;font-weight:700;font-size:6.2cqw;letter-spacing:.01em}
+  .net{position:absolute;top:6cqw;right:6cqw;display:flex}
+  .net i{width:9cqw;height:9cqw;border-radius:50%;display:block}
+  .net i.a{background:rgba(203,211,226,.9)} .net i.b{background:rgba(110,150,220,.75);margin-left:-3.4cqw;mix-blend-mode:screen}
+  .contrib{position:absolute;top:16.5cqw;right:6cqw;font-size:3cqw;letter-spacing:.42em;color:#d8b26a;font-family:system-ui,sans-serif}
+  .avatar{position:absolute;top:23cqw;right:6cqw;width:15.5cqw;height:15.5cqw;border-radius:3.4cqw;border:2px solid rgba(203,211,226,.9);object-fit:cover}
+  .chiprow{display:flex;align-items:center;gap:5cqw;margin-top:7cqw}
+  .chip{width:15cqw;height:11.5cqw;border-radius:1.8cqw;background:
+    linear-gradient(90deg,transparent 31%,rgba(120,80,20,.65) 31%,rgba(120,80,20,.65) 33%,transparent 33%,transparent 65%,rgba(120,80,20,.65) 65%,rgba(120,80,20,.65) 67%,transparent 67%),
+    linear-gradient(0deg,transparent 46%,rgba(120,80,20,.65) 46%,rgba(120,80,20,.65) 54%,transparent 54%),
+    linear-gradient(150deg,#f6dc9e,#d9ab4e 55%,#b9822c);
+    border:1px solid rgba(120,80,20,.8)}
+  .wave{color:rgba(220,226,240,.85)}
+  .lab{font-family:system-ui,sans-serif;font-size:2.7cqw;letter-spacing:.14em;color:#a8b4cc;text-transform:uppercase}
+  .numlab{margin-top:9cqw}
+  .number{font-size:9.2cqw;font-weight:700;letter-spacing:.3em;text-shadow:0 2px 0 rgba(0,0,0,.45),0 -1px 0 rgba(255,255,255,.18);margin-top:1cqw}
+  .title{font-family:system-ui,sans-serif;font-size:3.9cqw;letter-spacing:.06em;color:#e2c58a;margin-top:2.6cqw}
+  .fields{position:absolute;left:6cqw;right:6cqw;bottom:6cqw;display:flex;gap:5cqw}
+  .fields .f{min-width:0}
+  .fields .v{font-size:4.1cqw;font-weight:700;white-space:nowrap;margin-top:.8cqw}
+  .fields .grow{flex:1}.fields .v.name{font-family:system-ui,sans-serif;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis}
+  .stripe{position:absolute;left:0;right:0;top:7cqw;height:11cqw;background:#05070d}
+  .backtitle{margin-top:22cqw}
+  .rows{margin-top:3cqw;display:flex;flex-direction:column;gap:1.6cqw}
+  .row{display:flex;justify-content:space-between;font-size:3.8cqw;border-bottom:1px dashed rgba(255,255,255,.18);padding-bottom:1.2cqw}
+  .row b{font-family:system-ui,sans-serif}
+  .backfoot{position:absolute;left:6cqw;right:6cqw;bottom:6cqw;display:flex;justify-content:space-between;font-size:3.2cqw;color:#a8b4cc}
+  figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:#9a9aa2;font-size:14px}
+  figcaption b{color:#fff}
+  .btns{display:flex;gap:10px}
+  button,.pnglink{font:inherit;font-size:13px;color:#e8e8ea;background:#23264a;border:1px solid #3a3e63;border-radius:8px;padding:5px 12px;cursor:pointer;text-decoration:none}
+  button:hover,.pnglink:hover{border-color:#d8b26a}
+  footer{margin-top:40px;color:#666;font-size:13px;line-height:1.6}
+  @media (prefers-reduced-motion: reduce){.inner{transition:none}.tilt{transform:none!important}}
 </style>
 </head>
 <body>
 <header>
   <h1>&gt;_ unixwin <span>/ Contributors</span></h1>
-  <p>13 contributors across niubash, WinuxCmd, rubash, niu-git and oh-my-niu. Data pulled live from GitHub, 2026-11-30.</p>
-  <p>Bank-card style. Card numbers are chronological: No. 0001 is the earliest first commit, the rest follow in order. Each card has its own link, e.g. <a href="#caomengxuan666">#caomengxuan666</a> — click a card image to open the full-size PNG and save/share it.</p>
+  <p>13 live bank-style contributor cards — rendered in your browser, not pictures. <b>Hover / move</b> a card to tilt it, <b>click</b> it to flip and see what each person built.</p>
+  <p>Card numbers are chronological: No. 0001 is the earliest first commit across niubash, WinuxCmd, rubash, niu-git and oh-my-niu (GitHub data, 2026-11-30). Each card has its own link, e.g. <a href="#caomengxuan666">#caomengxuan666</a>. A static PNG of each card is linked under it for saving/sharing.</p>
 </header>
-<div class="grid">
-  <figure id="caomengxuan666"><a href="cards/01-caomengxuan666.png"><img src="cards/01-caomengxuan666.png" alt="No. 0001 caomengxuan666 — Chief Bash Architect, first commit 2026-01-23 in WinuxCmd, 9,364 contributions, 5 repos"></a><figcaption><b>No. 0001 caomengxuan666</b><span>since 2026-01-23 · 9,364 · 5 repos</span></figcaption></figure>
-  <figure id="arookieofc"><a href="cards/02-arookieofc.png"><img src="cards/02-arookieofc.png" alt="No. 0002 arookieofc — Keeper Of Rubash, first commit 2026-02-16 in WinuxCmd, 1,787 contributions, 4 repos"></a><figcaption><b>No. 0002 arookieofc</b><span>since 2026-02-16 · 1,787 · 4 repos</span></figcaption></figure>
-  <figure id="Uarz"><a href="cards/03-Uarz.png"><img src="cards/03-Uarz.png" alt="No. 0003 Uarz — Three-Repo Wanderer, first commit 2026-06-03 in WinuxCmd, 43 contributions, 3 repos"></a><figcaption><b>No. 0003 Uarz</b><span>since 2026-06-03 · 43 · 3 repos</span></figcaption></figure>
-  <figure id="SuperYogurt"><a href="cards/04-SuperYogurt.png"><img src="cards/04-SuperYogurt.png" alt="No. 0004 SuperYogurt — Rubash Regular, first commit 2026-09-14 in rubash, 4 contributions, 1 repos"></a><figcaption><b>No. 0004 SuperYogurt</b><span>since 2026-09-14 · 4 · 1 repo</span></figcaption></figure>
-  <figure id="zzmyth-sys"><a href="cards/05-zzmyth-sys.png"><img src="cards/05-zzmyth-sys.png" alt="No. 0005 zzmyth-sys — Winuxcmd Contributor, first commit 2026-09-15 in WinuxCmd, 2 contributions, 1 repos"></a><figcaption><b>No. 0005 zzmyth-sys</b><span>since 2026-09-15 · 2 · 1 repo</span></figcaption></figure>
-  <figure id="daiaji"><a href="cards/06-daiaji.png"><img src="cards/06-daiaji.png" alt="No. 0006 daiaji — Quiet Builder, first commit 2026-09-24 in WinuxCmd, 17 contributions, 3 repos"></a><figcaption><b>No. 0006 daiaji</b><span>since 2026-09-24 · 17 · 3 repos</span></figcaption></figure>
-  <figure id="iwantobelieve"><a href="cards/07-iwantobelieve.png"><img src="cards/07-iwantobelieve.png" alt="No. 0007 iwantobelieve — Rubash Believer, first commit 2026-10-05 in rubash, 2 contributions, 1 repos"></a><figcaption><b>No. 0007 iwantobelieve</b><span>since 2026-10-05 · 2 · 1 repo</span></figcaption></figure>
-  <figure id="bbvdf"><a href="cards/08-bbvdf.png"><img src="cards/08-bbvdf.png" alt="No. 0008 bbvdf — Rubash Contributor, first commit 2026-10-09 in rubash, 1 contributions, 1 repos"></a><figcaption><b>No. 0008 bbvdf</b><span>since 2026-10-09 · 1 · 1 repo</span></figcaption></figure>
-  <figure id="Yuren0312"><a href="cards/09-Yuren0312.png"><img src="cards/09-Yuren0312.png" alt="No. 0009 Yuren0312 — Niubash Contributor, first commit 2026-10-20 in niubash, 1 contributions, 1 repos"></a><figcaption><b>No. 0009 Yuren0312</b><span>since 2026-10-20 · 1 · 1 repo</span></figcaption></figure>
-  <figure id="Catapult291"><a href="cards/10-Catapult291.png"><img src="cards/10-Catapult291.png" alt="No. 0010 Catapult291 — Catapult Engineer, first commit 2026-10-23 in WinuxCmd, 17 contributions, 3 repos"></a><figcaption><b>No. 0010 Catapult291</b><span>since 2026-10-23 · 17 · 3 repos</span></figcaption></figure>
-  <figure id="Haoming9527"><a href="cards/11-Haoming9527.png"><img src="cards/11-Haoming9527.png" alt="No. 0011 Haoming9527 — Winuxcmd Contributor, first commit 2026-11-16 in WinuxCmd, 1 contributions, 1 repos"></a><figcaption><b>No. 0011 Haoming9527</b><span>since 2026-11-16 · 1 · 1 repo</span></figcaption></figure>
-  <figure id="jhermelink"><a href="cards/12-jhermelink.png"><img src="cards/12-jhermelink.png" alt="No. 0012 jhermelink — Dual-Repo Hand, first commit 2026-11-24 in rubash, 6 contributions, 2 repos"></a><figcaption><b>No. 0012 jhermelink</b><span>since 2026-11-24 · 6 · 2 repos</span></figcaption></figure>
-  <figure id="dingyi580"><a href="cards/13-dingyi580.png"><img src="cards/13-dingyi580.png" alt="No. 0013 dingyi580 — Niubash Contributor, first commit 2026-11-30 in niubash, 1 contributions, 1 repos"></a><figcaption><b>No. 0013 dingyi580</b><span>since 2026-11-30 · 1 · 1 repo</span></figcaption></figure>
-</div>
-<footer>Style modelled on Magpie's contributor cards (usemagpie.ai/c/&lt;username&gt;), redesigned as bank cards. Titles are drafts. Re-run make_cards.py to refresh.</footer>
+<div class="grid" id="grid"></div>
+<footer>Design follows the classic card libraries (jessepollak/card, shadcn Credit Card): flat deep face, radial sheen, gradient chip, embossed number — rendered live with CSS 3D. Titles are drafts.</footer>
+<script>
+const DATA = [
+ {
+  "no": 1,
+  "login": "caomengxuan666",
+  "title": "CHIEF BASH ARCHITECT",
+  "avatar": "https://avatars.githubusercontent.com/u/114896873?v=4&s=240",
+  "contributions": 9364,
+  "repos": [
+   [
+    "rubash",
+    5305
+   ],
+   [
+    "WinuxCmd",
+    2110
+   ],
+   [
+    "niubash",
+    1844
+   ],
+   [
+    "oh-my-niu",
+    64
+   ],
+   [
+    "niu-git",
+    41
+   ]
+  ],
+  "since": "2026-01-23",
+  "sinceMY": "01 / 26",
+  "png": "cards/01-caomengxuan666.png"
+ },
+ {
+  "no": 2,
+  "login": "arookieofc",
+  "title": "KEEPER OF RUBASH",
+  "avatar": "https://avatars.githubusercontent.com/u/186315048?v=4&s=240",
+  "contributions": 1787,
+  "repos": [
+   [
+    "rubash",
+    1662
+   ],
+   [
+    "WinuxCmd",
+    86
+   ],
+   [
+    "niubash",
+    37
+   ],
+   [
+    "oh-my-niu",
+    2
+   ]
+  ],
+  "since": "2026-02-16",
+  "sinceMY": "02 / 26",
+  "png": "cards/02-arookieofc.png"
+ },
+ {
+  "no": 3,
+  "login": "Uarz",
+  "title": "THREE-REPO WANDERER",
+  "avatar": "https://avatars.githubusercontent.com/u/149165079?v=4&s=240",
+  "contributions": 43,
+  "repos": [
+   [
+    "rubash",
+    25
+   ],
+   [
+    "WinuxCmd",
+    14
+   ],
+   [
+    "niubash",
+    4
+   ]
+  ],
+  "since": "2026-06-03",
+  "sinceMY": "06 / 26",
+  "png": "cards/03-Uarz.png"
+ },
+ {
+  "no": 4,
+  "login": "SuperYogurt",
+  "title": "RUBASH REGULAR",
+  "avatar": "https://avatars.githubusercontent.com/u/43920641?v=4&s=240",
+  "contributions": 4,
+  "repos": [
+   [
+    "rubash",
+    4
+   ]
+  ],
+  "since": "2026-09-14",
+  "sinceMY": "09 / 26",
+  "png": "cards/04-SuperYogurt.png"
+ },
+ {
+  "no": 5,
+  "login": "zzmyth-sys",
+  "title": "WINUXCMD CONTRIBUTOR",
+  "avatar": "https://avatars.githubusercontent.com/u/232838516?v=4&s=240",
+  "contributions": 2,
+  "repos": [
+   [
+    "WinuxCmd",
+    2
+   ]
+  ],
+  "since": "2026-09-15",
+  "sinceMY": "09 / 26",
+  "png": "cards/05-zzmyth-sys.png"
+ },
+ {
+  "no": 6,
+  "login": "daiaji",
+  "title": "QUIET BUILDER",
+  "avatar": "https://avatars.githubusercontent.com/u/25875791?v=4&s=240",
+  "contributions": 17,
+  "repos": [
+   [
+    "rubash",
+    9
+   ],
+   [
+    "niubash",
+    4
+   ],
+   [
+    "WinuxCmd",
+    4
+   ]
+  ],
+  "since": "2026-09-24",
+  "sinceMY": "09 / 26",
+  "png": "cards/06-daiaji.png"
+ },
+ {
+  "no": 7,
+  "login": "iwantobelieve",
+  "title": "RUBASH BELIEVER",
+  "avatar": "https://avatars.githubusercontent.com/u/206045291?v=4&s=240",
+  "contributions": 2,
+  "repos": [
+   [
+    "rubash",
+    2
+   ]
+  ],
+  "since": "2026-10-05",
+  "sinceMY": "10 / 26",
+  "png": "cards/07-iwantobelieve.png"
+ },
+ {
+  "no": 8,
+  "login": "bbvdf",
+  "title": "RUBASH CONTRIBUTOR",
+  "avatar": "https://avatars.githubusercontent.com/u/5507755?v=4&s=240",
+  "contributions": 1,
+  "repos": [
+   [
+    "rubash",
+    1
+   ]
+  ],
+  "since": "2026-10-09",
+  "sinceMY": "10 / 26",
+  "png": "cards/08-bbvdf.png"
+ },
+ {
+  "no": 9,
+  "login": "Yuren0312",
+  "title": "NIUBASH CONTRIBUTOR",
+  "avatar": "https://avatars.githubusercontent.com/u/168316868?v=4&s=240",
+  "contributions": 1,
+  "repos": [
+   [
+    "niubash",
+    1
+   ]
+  ],
+  "since": "2026-10-20",
+  "sinceMY": "10 / 26",
+  "png": "cards/09-Yuren0312.png"
+ },
+ {
+  "no": 10,
+  "login": "Catapult291",
+  "title": "CATAPULT ENGINEER",
+  "avatar": "https://avatars.githubusercontent.com/u/200960228?v=4&s=240",
+  "contributions": 17,
+  "repos": [
+   [
+    "rubash",
+    9
+   ],
+   [
+    "niubash",
+    4
+   ],
+   [
+    "WinuxCmd",
+    4
+   ]
+  ],
+  "since": "2026-10-23",
+  "sinceMY": "10 / 26",
+  "png": "cards/10-Catapult291.png"
+ },
+ {
+  "no": 11,
+  "login": "Haoming9527",
+  "title": "WINUXCMD CONTRIBUTOR",
+  "avatar": "https://avatars.githubusercontent.com/u/167516473?v=4&s=240",
+  "contributions": 1,
+  "repos": [
+   [
+    "WinuxCmd",
+    1
+   ]
+  ],
+  "since": "2026-11-16",
+  "sinceMY": "11 / 26",
+  "png": "cards/11-Haoming9527.png"
+ },
+ {
+  "no": 12,
+  "login": "jhermelink",
+  "title": "DUAL-REPO HAND",
+  "avatar": "https://avatars.githubusercontent.com/u/32125320?v=4&s=240",
+  "contributions": 6,
+  "repos": [
+   [
+    "rubash",
+    4
+   ],
+   [
+    "niubash",
+    2
+   ]
+  ],
+  "since": "2026-11-23",
+  "sinceMY": "11 / 26",
+  "png": "cards/12-jhermelink.png"
+ },
+ {
+  "no": 13,
+  "login": "dingyi580",
+  "title": "NIUBASH CONTRIBUTOR",
+  "avatar": "https://avatars.githubusercontent.com/u/63770542?v=4&s=240",
+  "contributions": 1,
+  "repos": [
+   [
+    "niubash",
+    1
+   ]
+  ],
+  "since": "2026-11-30",
+  "sinceMY": "11 / 26",
+  "png": "cards/13-dingyi580.png"
+ }
+];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const grid = document.getElementById('grid');
+for (const c of DATA) {
+  const no = String(c.no).padStart(4,'0');
+  const rows = c.repos.map(([r,n]) => `<div class="row"><b>${r}</b><span>${n.toLocaleString()} contributions</span></div>`).join('');
+  const fig = document.createElement('figure');
+  fig.id = c.login;
+  fig.innerHTML = `
+  <div class="scene"><div class="tilt"><div class="inner">
+    <div class="face front" role="button" aria-label="Flip card for ${c.login}" tabindex="0">
+      <div class="glare"></div>
+      <div class="brand">&gt;_ unixwin</div>
+      <div class="net"><i class="a"></i><i class="b"></i></div>
+      <div class="contrib">CONTRIBUTOR</div>
+      <img class="avatar" src="${c.avatar}" alt="">
+      <div class="chiprow"><div class="chip"></div>
+        <svg class="wave" width="34" height="26" viewBox="0 0 34 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6a10 10 0 0 1 0 14"/><path d="M13 3.5a15 15 0 0 1 0 19"/><path d="M20 1a20 20 0 0 1 0 24"/></svg>
+      </div>
+      <div class="lab numlab">Card No.</div>
+      <div class="number">${no.split('').join(' ')}</div>
+      <div class="title">${c.title}</div>
+      <div class="fields">
+        <div class="f grow"><div class="lab">Card Holder</div><div class="v name">${c.login.toUpperCase()}</div></div>
+        <div class="f"><div class="lab">Member Since</div><div class="v">${c.sinceMY}</div></div>
+        <div class="f"><div class="lab">Contributions</div><div class="v">${c.contributions.toLocaleString()}</div></div>
+        <div class="f"><div class="lab">Repos</div><div class="v">${c.repos.length}</div></div>
+      </div>
+    </div>
+    <div class="face back" role="button" aria-label="Flip card back" tabindex="0">
+      <div class="glare"></div>
+      <div class="stripe"></div>
+      <div class="lab backtitle">What I did for unixwin</div>
+      <div class="rows">${rows}</div>
+      <div class="backfoot"><span>First commit ${c.since} · ${c.repos[0][0]}</span><span>&gt;_ unixwin · No. ${no}</span></div>
+    </div>
+  </div></div></div>
+  <figcaption><b>No. ${no} ${c.login}</b><span class="btns"><button type="button">Flip card</button><a class="pnglink" href="${c.png}">PNG ↓</a></span></figcaption>`;
+  const inner = fig.querySelector('.inner'), tilt = fig.querySelector('.tilt'), scene = fig.querySelector('.scene');
+  const flip = () => inner.classList.toggle('flipped');
+  fig.querySelectorAll('.face').forEach(f => { f.addEventListener('click', flip); f.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); flip(); } }); });
+  fig.querySelector('button').addEventListener('click', flip);
+  if (!reduced) {
+    scene.addEventListener('pointermove', e => {
+      const r = scene.getBoundingClientRect(), x = (e.clientX-r.left)/r.width, y = (e.clientY-r.top)/r.height;
+      tilt.style.transform = `rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*10}deg)`;
+      fig.querySelectorAll('.glare').forEach(g => { g.style.setProperty('--mx', (x*100)+'%'); g.style.setProperty('--my', (y*100)+'%'); });
+    });
+    scene.addEventListener('pointerleave', () => { tilt.style.transform = ''; });
+  }
+  grid.appendChild(fig);
+}
+if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+</script>
 </body>
 </html>
