@@ -4,44 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unixwin Contributors — Live Cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box}
-  body{background:linear-gradient(160deg,#141830,#100f24);color:#e8e8ea;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;padding:48px 24px 64px}
+  body{background:#020617;background-image:radial-gradient(1100px 520px at 50% -8%,#0F172A 0%,#020617 62%);color:#F8FAFC;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;padding:48px 24px 64px}
   header,footer{max-width:1200px;margin:0 auto}
-  header{margin-bottom:32px} h1{font-size:32px;margin:0 0 8px} h1 span{color:#8b93a7}
-  p{color:#9a9aa2;margin:0 0 6px;line-height:1.5} a{color:#c9cfdd}
+  header{margin-bottom:32px} h1{font-size:32px;margin:0 0 8px} h1 span{color:#94A3B8}
+  p{color:#94A3B8;margin:0 0 6px;line-height:1.5} a{color:#c9cfdd}
   .grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:28px}
   figure{margin:0}
-  figure:target .face{outline:2px solid #d8b26a;outline-offset:3px}
+  figure:target .face{outline:2px solid #22C55E;outline-offset:3px}
   .scene{perspective:1200px;container-type:inline-size}
   .tilt{transform-style:preserve-3d;will-change:transform;transition:transform .18s ease-out;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))}
   .inner{position:relative;aspect-ratio:1.586;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.3,1)}
   .inner.flipped{transform:rotateY(180deg)}
   .face{position:absolute;inset:0;border-radius:5cqw;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
-    background:radial-gradient(130% 95% at 16% -10%, #2c4d8c 0%, #182f5e 48%, #112145 100%);
-    border:1px solid rgba(216,178,106,.55);color:#fff;padding:5.5cqw;cursor:pointer;
-    font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+    background:radial-gradient(130% 95% at 16% -10%, #1E293B 0%, #111A2E 48%, #0E1223 100%);
+    border:1px solid #334155;color:#fff;padding:5.5cqw;cursor:pointer;
+    font-family:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace}
   .face.back{transform:rotateY(180deg);cursor:pointer}
   .glare{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
     background:radial-gradient(45% 45% at var(--mx,50%) var(--my,50%), rgba(255,255,255,.22), transparent 70%)}
   .scene:hover .glare{opacity:1}
-  .brand{font-family:system-ui,sans-serif;font-weight:700;font-size:5.8cqw;letter-spacing:.01em}
+  .brand{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:5.8cqw;letter-spacing:.01em}
   .net{position:absolute;top:5.5cqw;right:5.5cqw;display:flex}
   .net i{width:9cqw;height:9cqw;border-radius:50%;display:block}
-  .net i.a{background:rgba(203,211,226,.9)} .net i.b{background:rgba(110,150,220,.75);margin-left:-3.4cqw;mix-blend-mode:screen}
-  .contrib{position:absolute;top:15.8cqw;right:5.5cqw;font-size:3cqw;letter-spacing:.42em;color:#d8b26a;font-family:system-ui,sans-serif}
-  .avatar{position:absolute;top:21.5cqw;right:5.5cqw;width:14.5cqw;height:14.5cqw;border-radius:3.4cqw;border:2px solid rgba(203,211,226,.9);object-fit:cover}
+  .net i.a{background:rgba(203,211,226,.9)} .net i.b{background:rgba(34,197,94,.8);margin-left:-3.4cqw;mix-blend-mode:screen}
+  .contrib{position:absolute;top:15.8cqw;right:5.5cqw;font-size:3cqw;letter-spacing:.42em;color:#4ADE80;font-family:Inter,system-ui,sans-serif}
+  .avatar{position:absolute;top:21.5cqw;right:5.5cqw;width:14.5cqw;height:14.5cqw;border-radius:3.4cqw;border:2px solid rgba(148,163,184,.9);object-fit:cover}
   .chiprow{position:absolute;top:14.5cqw;left:5.5cqw;display:flex;align-items:center;gap:5cqw}
   .chip{width:14.5cqw;height:11cqw;border-radius:1.8cqw;background:
-    linear-gradient(90deg,transparent 31%,rgba(120,80,20,.65) 31%,rgba(120,80,20,.65) 33%,transparent 33%,transparent 65%,rgba(120,80,20,.65) 65%,rgba(120,80,20,.65) 67%,transparent 67%),
-    linear-gradient(0deg,transparent 46%,rgba(120,80,20,.65) 46%,rgba(120,80,20,.65) 54%,transparent 54%),
-    linear-gradient(150deg,#f6dc9e,#d9ab4e 55%,#b9822c);
-    border:1px solid rgba(120,80,20,.8)}
+    linear-gradient(90deg,transparent 31%,rgba(70,80,95,.7) 31%,rgba(70,80,95,.7) 33%,transparent 33%,transparent 65%,rgba(70,80,95,.7) 65%,rgba(70,80,95,.7) 67%,transparent 67%),
+    linear-gradient(0deg,transparent 46%,rgba(70,80,95,.7) 46%,rgba(70,80,95,.7) 54%,transparent 54%),
+    linear-gradient(150deg,#E5E7EB,#9CA3AF 55%,#6B7280);
+    border:1px solid rgba(90,100,115,.9)}
   .wave{color:rgba(220,226,240,.85)}
-  .lab{font-family:system-ui,sans-serif;font-size:2.2cqw;line-height:1.25;letter-spacing:.08em;color:#a8b4cc;text-transform:uppercase}
+  .lab{font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:2.2cqw;line-height:1.25;letter-spacing:.08em;color:#94A3B8;text-transform:uppercase}
   .numwrap{position:absolute;top:27cqw;left:5.5cqw;right:5.5cqw}
   .number{font-size:7.4cqw;line-height:1.05;font-weight:700;letter-spacing:.3em;text-shadow:0 2px 0 rgba(0,0,0,.45),0 -1px 0 rgba(255,255,255,.18);margin-top:1cqw}
-  .title{font-family:system-ui,sans-serif;font-size:3.2cqw;line-height:1.25;letter-spacing:.06em;color:#e2c58a;margin-top:1.2cqw}
+  .title{font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:3.2cqw;line-height:1.25;letter-spacing:.06em;color:#4ADE80;margin-top:1.2cqw}
   .fields{position:absolute;left:5.5cqw;right:5.5cqw;bottom:4cqw;display:flex;flex-direction:column;gap:1.2cqw}.fields .row2{display:flex;gap:4cqw}
   .fields .f{min-width:0}
   .fields .v{font-size:3.5cqw;line-height:1.15;font-weight:700;white-space:nowrap;margin-top:.6cqw}
@@ -52,11 +53,11 @@
   .row{display:flex;justify-content:space-between;font-size:3cqw;line-height:1.15;border-bottom:1px dashed rgba(255,255,255,.18);padding-bottom:.5cqw}
   .row b{font-family:system-ui,sans-serif}
   .backfoot{position:absolute;left:5.5cqw;right:5.5cqw;bottom:4.5cqw;display:flex;justify-content:space-between;font-size:2.7cqw;line-height:1.2;color:#a8b4cc}.backfoot span{white-space:nowrap}
-  figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:#9a9aa2;font-size:14px}
+  figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:#94A3B8;font-size:14px}
   figcaption b{color:#fff}
   .btns{display:flex;gap:10px}
-  button,.pnglink{font:inherit;font-size:13px;color:#e8e8ea;background:#23264a;border:1px solid #3a3e63;border-radius:8px;padding:5px 12px;cursor:pointer;text-decoration:none}
-  button:hover,.pnglink:hover{border-color:#d8b26a}
+  button,.pnglink{font:inherit;font-size:13px;color:#F8FAFC;background:#0F172A;border:1px solid #334155;border-radius:8px;padding:5px 12px;cursor:pointer;text-decoration:none}
+  button:hover,.pnglink:hover{border-color:#22C55E}
   footer{margin-top:40px;color:#666;font-size:13px;line-height:1.6}
   @media (prefers-reduced-motion: reduce){.inner{transition:none}}
 </style>
@@ -68,7 +69,7 @@
   <p>Card numbers are chronological: No. 0001 is the earliest first commit across niubash, WinuxCmd, rubash, niu-git and oh-my-niu (GitHub data, 2026-11-30). Each card has its own link, e.g. <a href="#caomengxuan666">#caomengxuan666</a>. A static PNG of each card is linked under it for saving/sharing.</p>
 </header>
 <div class="grid" id="grid"></div>
-<footer>Design follows the classic card libraries (jessepollak/card, shadcn Credit Card): flat deep face, radial sheen, gradient chip, embossed number — rendered live with CSS 3D. Titles are drafts.</footer>
+<footer>Design system: UI/UX Pro Max “Financial Dashboard” palette — background #020617, card #0E1223, secondary #1E293B, text #F8FAFC, muted #94A3B8, border #334155, accent #22C55E; Inter + JetBrains Mono. Card mechanics follow jessepollak/card and shadcn Credit Card. Titles are drafts.</footer>
 <script>
 const DATA = [
  {
