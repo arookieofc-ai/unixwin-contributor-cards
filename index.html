@@ -39,10 +39,10 @@
     border:1px solid rgba(120,80,20,.8)}
   .wave{color:rgba(220,226,240,.85)}
   .lab{font-family:system-ui,sans-serif;font-size:2.2cqw;line-height:1.25;letter-spacing:.08em;color:#a8b4cc;text-transform:uppercase}
-  .numwrap{position:absolute;top:29cqw;left:5.5cqw;right:5.5cqw}
-  .number{font-size:7.8cqw;line-height:1.05;font-weight:700;letter-spacing:.3em;text-shadow:0 2px 0 rgba(0,0,0,.45),0 -1px 0 rgba(255,255,255,.18);margin-top:1cqw}
-  .title{font-family:system-ui,sans-serif;font-size:3.4cqw;line-height:1.25;letter-spacing:.06em;color:#e2c58a;margin-top:1.4cqw}
-  .fields{position:absolute;left:5.5cqw;right:5.5cqw;bottom:5cqw;display:flex;gap:4cqw}
+  .numwrap{position:absolute;top:27cqw;left:5.5cqw;right:5.5cqw}
+  .number{font-size:7.4cqw;line-height:1.05;font-weight:700;letter-spacing:.3em;text-shadow:0 2px 0 rgba(0,0,0,.45),0 -1px 0 rgba(255,255,255,.18);margin-top:1cqw}
+  .title{font-family:system-ui,sans-serif;font-size:3.2cqw;line-height:1.25;letter-spacing:.06em;color:#e2c58a;margin-top:1.2cqw}
+  .fields{position:absolute;left:5.5cqw;right:5.5cqw;bottom:4cqw;display:flex;flex-direction:column;gap:1.2cqw}.fields .row2{display:flex;gap:4cqw}
   .fields .f{min-width:0}
   .fields .v{font-size:3.5cqw;line-height:1.15;font-weight:700;white-space:nowrap;margin-top:.6cqw}
   .fields .grow{flex:1}.fields .v.name{font-family:system-ui,sans-serif;font-size:3.1cqw;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis}
@@ -371,10 +371,12 @@ for (const c of DATA) {
       <div class="number">${no.split('').join(' ')}</div>
       <div class="title">${c.title}</div></div>
       <div class="fields">
-        <div class="f grow"><div class="lab">Card Holder</div><div class="v name">${c.login.toUpperCase()}</div></div>
+        <div class="f"><div class="lab">Card Holder</div><div class="v name">${c.login.toUpperCase()}</div></div>
+        <div class="row2">
         <div class="f"><div class="lab">Member Since</div><div class="v">${c.sinceMY}</div></div>
         <div class="f"><div class="lab">Contributions</div><div class="v">${c.contributions.toLocaleString()}</div></div>
         <div class="f"><div class="lab">Repos</div><div class="v">${c.repos.length}</div></div>
+        </div>
       </div>
     </div>
     <div class="face back" role="button" aria-label="Flip card back" tabindex="0">
