@@ -14,44 +14,44 @@
   figure{margin:0}
   figure:target .face{outline:2px solid #d8b26a;outline-offset:3px}
   .scene{perspective:1200px;container-type:inline-size}
-  .tilt{transform-style:preserve-3d;will-change:transform}
+  .tilt{transform-style:preserve-3d;will-change:transform;transition:transform .18s ease-out}
   .inner{position:relative;aspect-ratio:1.586;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.3,1)}
   .inner.flipped{transform:rotateY(180deg)}
   .face{position:absolute;inset:0;border-radius:5cqw;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
     background:radial-gradient(130% 95% at 16% -10%, #2c4d8c 0%, #182f5e 48%, #112145 100%);
-    border:1px solid rgba(216,178,106,.55);color:#fff;padding:6cqw;cursor:pointer;
+    border:1px solid rgba(216,178,106,.55);color:#fff;padding:5.5cqw;cursor:pointer;
     font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
   .face.back{transform:rotateY(180deg);cursor:pointer}
   .glare{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
     background:radial-gradient(45% 45% at var(--mx,50%) var(--my,50%), rgba(255,255,255,.22), transparent 70%)}
   .scene:hover .glare{opacity:1}
-  .brand{font-family:system-ui,sans-serif;font-weight:700;font-size:6.2cqw;letter-spacing:.01em}
-  .net{position:absolute;top:6cqw;right:6cqw;display:flex}
+  .brand{font-family:system-ui,sans-serif;font-weight:700;font-size:5.8cqw;letter-spacing:.01em}
+  .net{position:absolute;top:5.5cqw;right:5.5cqw;display:flex}
   .net i{width:9cqw;height:9cqw;border-radius:50%;display:block}
   .net i.a{background:rgba(203,211,226,.9)} .net i.b{background:rgba(110,150,220,.75);margin-left:-3.4cqw;mix-blend-mode:screen}
-  .contrib{position:absolute;top:16.5cqw;right:6cqw;font-size:3cqw;letter-spacing:.42em;color:#d8b26a;font-family:system-ui,sans-serif}
-  .avatar{position:absolute;top:23cqw;right:6cqw;width:15.5cqw;height:15.5cqw;border-radius:3.4cqw;border:2px solid rgba(203,211,226,.9);object-fit:cover}
-  .chiprow{display:flex;align-items:center;gap:5cqw;margin-top:7cqw}
-  .chip{width:15cqw;height:11.5cqw;border-radius:1.8cqw;background:
+  .contrib{position:absolute;top:15.8cqw;right:5.5cqw;font-size:3cqw;letter-spacing:.42em;color:#d8b26a;font-family:system-ui,sans-serif}
+  .avatar{position:absolute;top:21.5cqw;right:5.5cqw;width:14.5cqw;height:14.5cqw;border-radius:3.4cqw;border:2px solid rgba(203,211,226,.9);object-fit:cover}
+  .chiprow{position:absolute;top:14.5cqw;left:5.5cqw;display:flex;align-items:center;gap:5cqw}
+  .chip{width:14.5cqw;height:11cqw;border-radius:1.8cqw;background:
     linear-gradient(90deg,transparent 31%,rgba(120,80,20,.65) 31%,rgba(120,80,20,.65) 33%,transparent 33%,transparent 65%,rgba(120,80,20,.65) 65%,rgba(120,80,20,.65) 67%,transparent 67%),
     linear-gradient(0deg,transparent 46%,rgba(120,80,20,.65) 46%,rgba(120,80,20,.65) 54%,transparent 54%),
     linear-gradient(150deg,#f6dc9e,#d9ab4e 55%,#b9822c);
     border:1px solid rgba(120,80,20,.8)}
   .wave{color:rgba(220,226,240,.85)}
   .lab{font-family:system-ui,sans-serif;font-size:2.7cqw;letter-spacing:.14em;color:#a8b4cc;text-transform:uppercase}
-  .numlab{margin-top:9cqw}
-  .number{font-size:9.2cqw;font-weight:700;letter-spacing:.3em;text-shadow:0 2px 0 rgba(0,0,0,.45),0 -1px 0 rgba(255,255,255,.18);margin-top:1cqw}
-  .title{font-family:system-ui,sans-serif;font-size:3.9cqw;letter-spacing:.06em;color:#e2c58a;margin-top:2.6cqw}
-  .fields{position:absolute;left:6cqw;right:6cqw;bottom:6cqw;display:flex;gap:5cqw}
+  .numwrap{position:absolute;top:30.5cqw;left:5.5cqw;right:5.5cqw}
+  .number{font-size:8.2cqw;line-height:1.05;font-weight:700;letter-spacing:.3em;text-shadow:0 2px 0 rgba(0,0,0,.45),0 -1px 0 rgba(255,255,255,.18);margin-top:1cqw}
+  .title{font-family:system-ui,sans-serif;font-size:3.6cqw;letter-spacing:.06em;color:#e2c58a;margin-top:1.8cqw}
+  .fields{position:absolute;left:5.5cqw;right:5.5cqw;bottom:5.5cqw;display:flex;gap:5cqw}
   .fields .f{min-width:0}
-  .fields .v{font-size:4.1cqw;font-weight:700;white-space:nowrap;margin-top:.8cqw}
+  .fields .v{font-size:3.9cqw;font-weight:700;white-space:nowrap;margin-top:.8cqw}
   .fields .grow{flex:1}.fields .v.name{font-family:system-ui,sans-serif;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis}
-  .stripe{position:absolute;left:0;right:0;top:7cqw;height:11cqw;background:#05070d}
-  .backtitle{margin-top:22cqw}
-  .rows{margin-top:3cqw;display:flex;flex-direction:column;gap:1.6cqw}
-  .row{display:flex;justify-content:space-between;font-size:3.8cqw;border-bottom:1px dashed rgba(255,255,255,.18);padding-bottom:1.2cqw}
+  .stripe{position:absolute;left:0;right:0;top:6cqw;height:10cqw;background:#05070d}
+  .backtitle{margin-top:19.5cqw}
+  .rows{margin-top:2.4cqw;display:flex;flex-direction:column;gap:.9cqw}
+  .row{display:flex;justify-content:space-between;font-size:3.2cqw;line-height:1.15;border-bottom:1px dashed rgba(255,255,255,.18);padding-bottom:.6cqw}
   .row b{font-family:system-ui,sans-serif}
-  .backfoot{position:absolute;left:6cqw;right:6cqw;bottom:6cqw;display:flex;justify-content:space-between;font-size:3.2cqw;color:#a8b4cc}
+  .backfoot{position:absolute;left:5.5cqw;right:5.5cqw;bottom:5cqw;display:flex;justify-content:space-between;font-size:3.2cqw;color:#a8b4cc}
   figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:#9a9aa2;font-size:14px}
   figcaption b{color:#fff}
   .btns{display:flex;gap:10px}
@@ -101,6 +101,7 @@ const DATA = [
   ],
   "since": "2026-01-23",
   "sinceMY": "01 / 26",
+  "sinceRepo": "WinuxCmd",
   "png": "cards/01-caomengxuan666.png"
  },
  {
@@ -129,6 +130,7 @@ const DATA = [
   ],
   "since": "2026-02-16",
   "sinceMY": "02 / 26",
+  "sinceRepo": "WinuxCmd",
   "png": "cards/02-arookieofc.png"
  },
  {
@@ -153,6 +155,7 @@ const DATA = [
   ],
   "since": "2026-06-03",
   "sinceMY": "06 / 26",
+  "sinceRepo": "WinuxCmd",
   "png": "cards/03-Uarz.png"
  },
  {
@@ -169,6 +172,7 @@ const DATA = [
   ],
   "since": "2026-09-14",
   "sinceMY": "09 / 26",
+  "sinceRepo": "rubash",
   "png": "cards/04-SuperYogurt.png"
  },
  {
@@ -185,6 +189,7 @@ const DATA = [
   ],
   "since": "2026-09-15",
   "sinceMY": "09 / 26",
+  "sinceRepo": "WinuxCmd",
   "png": "cards/05-zzmyth-sys.png"
  },
  {
@@ -209,6 +214,7 @@ const DATA = [
   ],
   "since": "2026-09-24",
   "sinceMY": "09 / 26",
+  "sinceRepo": "WinuxCmd",
   "png": "cards/06-daiaji.png"
  },
  {
@@ -225,6 +231,7 @@ const DATA = [
   ],
   "since": "2026-10-05",
   "sinceMY": "10 / 26",
+  "sinceRepo": "rubash",
   "png": "cards/07-iwantobelieve.png"
  },
  {
@@ -241,6 +248,7 @@ const DATA = [
   ],
   "since": "2026-10-09",
   "sinceMY": "10 / 26",
+  "sinceRepo": "rubash",
   "png": "cards/08-bbvdf.png"
  },
  {
@@ -257,6 +265,7 @@ const DATA = [
   ],
   "since": "2026-10-20",
   "sinceMY": "10 / 26",
+  "sinceRepo": "niubash",
   "png": "cards/09-Yuren0312.png"
  },
  {
@@ -281,6 +290,7 @@ const DATA = [
   ],
   "since": "2026-10-23",
   "sinceMY": "10 / 26",
+  "sinceRepo": "WinuxCmd",
   "png": "cards/10-Catapult291.png"
  },
  {
@@ -297,6 +307,7 @@ const DATA = [
   ],
   "since": "2026-11-16",
   "sinceMY": "11 / 26",
+  "sinceRepo": "WinuxCmd",
   "png": "cards/11-Haoming9527.png"
  },
  {
@@ -317,6 +328,7 @@ const DATA = [
   ],
   "since": "2026-11-23",
   "sinceMY": "11 / 26",
+  "sinceRepo": "rubash",
   "png": "cards/12-jhermelink.png"
  },
  {
@@ -333,6 +345,7 @@ const DATA = [
   ],
   "since": "2026-11-30",
   "sinceMY": "11 / 26",
+  "sinceRepo": "niubash",
   "png": "cards/13-dingyi580.png"
  }
 ];
@@ -354,9 +367,9 @@ for (const c of DATA) {
       <div class="chiprow"><div class="chip"></div>
         <svg class="wave" width="34" height="26" viewBox="0 0 34 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6a10 10 0 0 1 0 14"/><path d="M13 3.5a15 15 0 0 1 0 19"/><path d="M20 1a20 20 0 0 1 0 24"/></svg>
       </div>
-      <div class="lab numlab">Card No.</div>
+      <div class="numwrap"><div class="lab">Card No.</div>
       <div class="number">${no.split('').join(' ')}</div>
-      <div class="title">${c.title}</div>
+      <div class="title">${c.title}</div></div>
       <div class="fields">
         <div class="f grow"><div class="lab">Card Holder</div><div class="v name">${c.login.toUpperCase()}</div></div>
         <div class="f"><div class="lab">Member Since</div><div class="v">${c.sinceMY}</div></div>
@@ -369,7 +382,7 @@ for (const c of DATA) {
       <div class="stripe"></div>
       <div class="lab backtitle">What I did for unixwin</div>
       <div class="rows">${rows}</div>
-      <div class="backfoot"><span>First commit ${c.since} · ${c.repos[0][0]}</span><span>&gt;_ unixwin · No. ${no}</span></div>
+      <div class="backfoot"><span>First commit ${c.since} · ${c.sinceRepo}</span><span>&gt;_ unixwin · No. ${no}</span></div>
     </div>
   </div></div></div>
   <figcaption><b>No. ${no} ${c.login}</b><span class="btns"><button type="button">Flip card</button><a class="pnglink" href="${c.png}">PNG ↓</a></span></figcaption>`;
@@ -380,7 +393,7 @@ for (const c of DATA) {
   if (!reduced) {
     scene.addEventListener('pointermove', e => {
       const r = scene.getBoundingClientRect(), x = (e.clientX-r.left)/r.width, y = (e.clientY-r.top)/r.height;
-      tilt.style.transform = `rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*10}deg)`;
+      tilt.style.transform = `rotateY(${(x-.5)*16}deg) rotateX(${(.5-y)*12}deg)`;
       fig.querySelectorAll('.glare').forEach(g => { g.style.setProperty('--mx', (x*100)+'%'); g.style.setProperty('--my', (y*100)+'%'); });
     });
     scene.addEventListener('pointerleave', () => { tilt.style.transform = ''; });
