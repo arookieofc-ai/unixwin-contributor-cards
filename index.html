@@ -73,23 +73,24 @@
 <script>
 const DATA = [
  {
+  "role": "COLLABORATOR",
   "no": 1,
   "login": "caomengxuan666",
   "title": "CHIEF BASH ARCHITECT",
   "avatar": "https://avatars.githubusercontent.com/u/114896873?v=4&s=240",
-  "contributions": 9364,
+  "contributions": 9368,
   "repos": [
    [
     "rubash",
-    5305
+    5307
    ],
    [
     "WinuxCmd",
-    2110
+    2111
    ],
    [
     "niubash",
-    1844
+    1845
    ],
    [
     "oh-my-niu",
@@ -106,6 +107,7 @@ const DATA = [
   "png": "cards/01-caomengxuan666.png"
  },
  {
+  "role": "COLLABORATOR",
   "no": 2,
   "login": "arookieofc",
   "title": "KEEPER OF RUBASH",
@@ -135,6 +137,7 @@ const DATA = [
   "png": "cards/02-arookieofc.png"
  },
  {
+  "role": "COLLABORATOR",
   "no": 3,
   "login": "Uarz",
   "title": "THREE-REPO WANDERER",
@@ -160,6 +163,7 @@ const DATA = [
   "png": "cards/03-Uarz.png"
  },
  {
+  "role": "CONTRIBUTOR",
   "no": 4,
   "login": "SuperYogurt",
   "title": "RUBASH REGULAR",
@@ -177,6 +181,7 @@ const DATA = [
   "png": "cards/04-SuperYogurt.png"
  },
  {
+  "role": "CONTRIBUTOR",
   "no": 5,
   "login": "zzmyth-sys",
   "title": "WINUXCMD CONTRIBUTOR",
@@ -194,6 +199,7 @@ const DATA = [
   "png": "cards/05-zzmyth-sys.png"
  },
  {
+  "role": "CONTRIBUTOR",
   "no": 6,
   "login": "daiaji",
   "title": "QUIET BUILDER",
@@ -219,6 +225,7 @@ const DATA = [
   "png": "cards/06-daiaji.png"
  },
  {
+  "role": "CONTRIBUTOR",
   "no": 7,
   "login": "iwantobelieve",
   "title": "RUBASH BELIEVER",
@@ -236,6 +243,7 @@ const DATA = [
   "png": "cards/07-iwantobelieve.png"
  },
  {
+  "role": "CONTRIBUTOR",
   "no": 8,
   "login": "bbvdf",
   "title": "RUBASH CONTRIBUTOR",
@@ -253,6 +261,7 @@ const DATA = [
   "png": "cards/08-bbvdf.png"
  },
  {
+  "role": "CONTRIBUTOR",
   "no": 9,
   "login": "Yuren0312",
   "title": "NIUBASH CONTRIBUTOR",
@@ -270,6 +279,7 @@ const DATA = [
   "png": "cards/09-Yuren0312.png"
  },
  {
+  "role": "CONTRIBUTOR",
   "no": 10,
   "login": "Catapult291",
   "title": "CATAPULT ENGINEER",
@@ -295,6 +305,7 @@ const DATA = [
   "png": "cards/10-Catapult291.png"
  },
  {
+  "role": "CONTRIBUTOR",
   "no": 11,
   "login": "Haoming9527",
   "title": "WINUXCMD CONTRIBUTOR",
@@ -312,6 +323,7 @@ const DATA = [
   "png": "cards/11-Haoming9527.png"
  },
  {
+  "role": "CONTRIBUTOR",
   "no": 12,
   "login": "jhermelink",
   "title": "DUAL-REPO HAND",
@@ -333,6 +345,7 @@ const DATA = [
   "png": "cards/12-jhermelink.png"
  },
  {
+  "role": "CONTRIBUTOR",
   "no": 13,
   "login": "dingyi580",
   "title": "NIUBASH CONTRIBUTOR",
@@ -363,7 +376,7 @@ for (const c of DATA) {
       <div class="glare"></div>
       <div class="brand">&gt;_ unixwin</div>
       <div class="net"><i class="a"></i><i class="b"></i></div>
-      <div class="contrib">CONTRIBUTOR</div>
+      <div class="contrib">${c.role}</div>
       <img class="avatar" src="${c.avatar}" alt="">
       <div class="chiprow"><div class="chip"></div>
         <svg class="wave" width="34" height="26" viewBox="0 0 34 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6a10 10 0 0 1 0 14"/><path d="M13 3.5a15 15 0 0 1 0 19"/><path d="M20 1a20 20 0 0 1 0 24"/></svg>
